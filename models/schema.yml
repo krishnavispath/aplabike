@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: date_dimension
+    columns:
+      - name: date_started_at
+        tests: [unique, not_null]
+      - name: season_of_year
+        tests: [not_null]
+  - name: station_dimension
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+  - name: dominant_weather
+    columns:
+      - name: daily_weather_date
+        tests: [unique, not_null]
+  - name: trip_fact
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]
+      - name: trip_date
+        tests: [not_null]
+      - name: rider_label
+        tests: [not_null]
+      - name: day_type
+        tests: [not_null]
+  - name: weather_bike_correlation
+    description: One row per trip with optional daily weather.
+    columns:
+      - name: ride_id
+        tests: [unique, not_null]

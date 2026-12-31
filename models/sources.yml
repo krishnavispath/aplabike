@@ -1,0 +1,8 @@
+
+sources:
+  - name: my_source
+    database: dbt_ram
+    schema: dbt_source
+    tables:
+      - name: bike_rides
+      - name: weather_data
